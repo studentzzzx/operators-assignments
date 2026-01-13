@@ -1,0 +1,94 @@
+using System;
+
+namespace EmployeeComparisonApp
+{
+    // The Employee class represents an employee in the system
+    public class Employee
+    {
+        // Unique identifier for the employee
+        public int Id { get; set; }
+
+        // Employee's first name
+        public string FirstName { get; set; }
+
+        // Employee's last name
+        public string LastName { get; set; }
+
+        // Overloads the == operator to compare two Employee objects by Id
+        public static bool operator ==(Employee emp1, Employee emp2)
+        {
+            // If both references point to the same object in memory, they are equal
+            if (ReferenceEquals(emp1, emp2))
+                return true;
+
+            // If either object is null, they are not equal
+            if (emp1 is null || emp2 is null)
+                return false;
+
+            // Compare the employees based on their Id property
+            return emp1.Id == emp2.Id;
+        }
+
+        // Overloads the != operator (required counterpart of ==)
+        public static bool operator !=(Employee emp1, Employee emp2)
+        {
+            // Return the opposite result of the == operator
+            return !(emp1 == emp2);
+        }
+
+        // Overrides Equals to ensure consistency with the overloaded == operator
+        public override bool Equals(object obj)
+        {
+            // If the object is null or not an Employee, return false
+            if (obj is not Employee otherEmployee)
+                return false;
+
+            // Compare employees by Id
+            return this.Id == otherEmployee.Id;
+        }
+
+        // Overrides GetHashCode to maintain consistency with Equals
+        public override int GetHashCode()
+        {
+            // Generate a hash code using the Id property
+            return Id.GetHashCode();
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // Instantiate the first Employee object and assign property values
+            Employee employee1 = new Employee
+            {
+                Id = 1,
+                FirstName = "John",
+                LastName = "Doe"
+            };
+
+            // Instantiate the second Employee object and assign property values
+            Employee employee2 = new Employee
+            {
+                Id = 1,
+                FirstName = "Jane",
+                LastName = "Smith"
+            };
+
+            // Compare the two Employee objects using the overloaded == operator
+            bool areEqual = employee1 == employee2;
+
+            // Display the result of the equality comparison
+            Console.WriteLine("Employee 1 == Employee 2: " + areEqual);
+
+            // Compare the two Employee objects using the overloaded != operator
+            bool areNotEqual = employee1 != employee2;
+
+            // Display the result of the inequality comparison
+            Console.WriteLine("Employee 1 != Employee 2: " + areNotEqual);
+
+            // Keep the console window open until the user presses Enter
+            Console.ReadLine();
+        }
+    }
+}
